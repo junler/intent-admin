@@ -520,6 +520,9 @@ export function CrudPage(cfg: CrudConfig) {
             (typeof cfg.import === 'object' && cfg.import.permission) ||
             `${cfg.perm}:add`
           }
+          templateHint={
+            typeof cfg.import === 'object' ? cfg.import.templateHint : undefined
+          }
           onSuccess={() => {
             setSelected([]);
             void load().catch(() => {});
@@ -563,7 +566,8 @@ export function CrudPage(cfg: CrudConfig) {
             name={`search-${cfg.idKey}`}
             initialValues={editFormValues(cfg.fields, initialQuery.filters)}
             form={search}
-            layout="vertical"
+            layout="horizontal"
+            labelWrap
             className="intent-search-form"
             onFinish={(values) => {
               changeQuery(values, { ...page, pageNum: 1 });
@@ -584,7 +588,7 @@ export function CrudPage(cfg: CrudConfig) {
               }))}
             />
             <Form.Item className="intent-search-buttons">
-              <Space>
+              <Space wrap>
                 <AiFormMarker
                   form={{
                     title: cfg.title,
@@ -718,7 +722,8 @@ export function CrudPage(cfg: CrudConfig) {
           name={`editor-${cfg.idKey}`}
           submitter={false}
           form={form}
-          layout="vertical"
+          layout="horizontal"
+          labelWrap
           onValuesChange={(changed, values) => {
             if (cfg.onValuesChange)
               form.setFieldsValue(cfg.onValuesChange(changed, values));
@@ -986,7 +991,8 @@ function ActionButton({
         <ProForm
           name={`action-${formName}`}
           form={form}
-          layout="vertical"
+          layout="horizontal"
+          labelWrap
           submitter={false}
         >
           <Fields

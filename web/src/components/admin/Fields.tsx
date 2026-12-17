@@ -32,14 +32,17 @@ export function Fields({
         )
         .map((f) =>
           f.type === 'items' ? (
-            <div key={f.name} className="col-span-full">
-              <span>{f.label}</span>
+            <Form.Item
+              key={f.name}
+              className="intent-field intent-field-items"
+              label={f.label}
+            >
               <LineItems
                 name={f.name}
                 fields={f.fields ?? []}
                 maxCount={f.maxCount}
               />
-            </div>
+            </Form.Item>
           ) : (
             <Form.Item
               className={`intent-field intent-field-${f.type ?? 'text'}`}

@@ -169,7 +169,12 @@ export default function Profile() {
                     path: '/system/user/profile',
                   }}
                 >
-                  <Form form={form} layout="vertical" className="max-w-lg">
+                  <Form
+                    form={form}
+                    layout="horizontal"
+                    labelWrap
+                    className="max-w-lg"
+                  >
                     <AiFormMarker />
                     <Form.Item
                       name="nickName"
@@ -219,7 +224,12 @@ export default function Profile() {
                     path: '/system/user/profile/updatePwd',
                   }}
                 >
-                  <Form form={password} layout="vertical" className="max-w-lg">
+                  <Form
+                    form={password}
+                    layout="horizontal"
+                    labelWrap
+                    className="max-w-lg"
+                  >
                     <AiFormMarker />
                     <Form.Item
                       name="oldPassword"

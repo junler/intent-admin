@@ -7,12 +7,13 @@ import {
   Card,
   Checkbox,
   Descriptions,
+  Form,
   Result,
   Space,
   Spin,
   Typography,
 } from 'antd';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 import { getLocale, t } from '@/i18n';
 import { api, auth } from '@/utils/request';
 import {
@@ -39,6 +40,7 @@ export default function OAuthConsentPage() {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [now, setNow] = useState(Date.now());
+  const scopeLabelId = useId();
   const pending = useRef(false);
   const token = auth.get();
 
@@ -186,11 +188,13 @@ export default function OAuthConsentPage() {
                   },
                 ]}
               />
-              <div>
-                <Typography.Title level={5}>
-                  {t('选择授权范围')}
-                </Typography.Title>
+              <Form.Item
+                layout="horizontal"
+                label={<span id={scopeLabelId}>{t('选择授权范围')}</span>}
+                className="mb-0!"
+              >
                 <Checkbox.Group
+                  aria-labelledby={scopeLabelId}
                   value={selected}
                   onChange={(values) => setSelected(values.map(String))}
                   disabled={submitting || expired}
@@ -203,7 +207,7 @@ export default function OAuthConsentPage() {
                     ))}
                   </Space>
                 </Checkbox.Group>
-              </div>
+              </Form.Item>
               <Alert
                 type="info"
                 showIcon

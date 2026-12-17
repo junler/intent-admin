@@ -8,8 +8,6 @@ export interface Selection {
   count: number;
   /** A single row's readable label, so the bar can name it instead of counting. */
   label?: string;
-  /** Labels the assistant can name back, for the chip's tooltip. */
-  labels: string[];
 }
 
 /** Title of the authorized menu entry that owns a route. */
@@ -33,13 +31,12 @@ export function selectionOf(
 ): Selection | undefined {
   const count = context.selectedIds?.length ?? 0;
   if (!count) return undefined;
-  const labels = (context.selectedLabels ?? [])
-    .map((label) => label.trim())
-    .filter(Boolean);
   return {
     scope: pageTitle(menus, context.route),
     count,
-    label: count === 1 ? labels[0] : undefined,
-    labels,
+    label:
+      count === 1
+        ? context.selectedLabels?.find((label) => label.trim())?.trim()
+        : undefined,
   };
 }

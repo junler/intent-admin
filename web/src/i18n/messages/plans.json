@@ -1,7 +1,6 @@
 {
   "AI 会话与计划": "AI sessions and plans",
   "Intent 助手": "Intent assistant",
-  "Intent 会读取当前页面的筛选与勾选项": "Intent reads the current page's filters and selection",
   "Enter 发送 · Shift+Enter 换行": "Enter to send · Shift+Enter for a new line",
   "会话操作": "Session actions",
   "会话记录会被移除，已执行的变更不受影响。": "The transcript is removed. Changes that already ran are unaffected.",
@@ -18,7 +17,6 @@
   "任务": "Task",
   "会话": "Session",
   "会话保存在 Redis；计划与实际变更独立保留，过期会话不会抹去审批和变更记录。": "Sessions are stored in Redis. Plans and changes are retained independently, so session expiry does not erase approval or change history.",
-  "会话内容和查询到的业务数据会发送给你配置的模型服务商。写操作会先展示计划与差异，确认后执行。": "Session content and queried business data are sent to your configured model provider. Writes show a plan and diff before you confirm execution.",
   "会话加载失败": "Failed to load session",
   "会话名称已更新": "Session renamed",
   "会话已删除": "Session deleted",
@@ -66,7 +64,6 @@
   "操作人": "Operator",
   "操作计划": "Action plan",
   "放弃计划": "Abort plan",
-  "数据发送提示": "Data sharing notice",
   "数据或有效期已变化，请重新预演并确认": "The data or validity period has changed. Preview and confirm again.",
   "新会话": "New session",
   "时间": "Time",

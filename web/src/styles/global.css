@@ -162,9 +162,9 @@ body {
   padding-inline: 4px;
   border: 1px solid var(--omnibox-edge);
   border-radius: 999px;
-  background: #f6f8fc;
+  background: #fff;
   transition:
-    background 0.2s ease,
+    background-color 0.2s ease,
     border-color 0.2s ease;
   cursor: pointer;
   text-align: start;
@@ -180,8 +180,8 @@ body {
   text-overflow: ellipsis;
 }
 .intent-omnibox:hover:not(.intent-omnibox-disabled) {
-  background: #fff;
-  border-color: #d2dcec;
+  background-color: #f0f5ff;
+  border-color: #b6cdfa;
 }
 .intent-omnibox:focus-visible {
   border-color: #94a3b8;
@@ -571,13 +571,6 @@ body {
     transition: none;
   }
 }
-.intent-omnibox-hint-rows {
-  margin-top: 6px;
-  padding-top: 6px;
-  border-top: 1px solid rgb(255 255 255 / 18%);
-  opacity: 0.85;
-  font-size: 12px;
-}
 .intent-mobile-search {
   display: none;
 }
@@ -710,6 +703,36 @@ body {
   border-color: #c7d6ef;
 }
 
+/* Keep each label beside its control, even when the form has one column. */
+.ant-form-item-horizontal > .ant-form-item-row:has(> .ant-form-item-label) {
+  display: grid;
+  grid-template-columns: fit-content(40%) minmax(0, 1fr);
+  align-items: start;
+}
+.ant-form-item-horizontal > .ant-form-item-row > .ant-form-item-label {
+  min-inline-size: 0;
+  padding: 0;
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.ant-form-item-horizontal > .ant-form-item-row > .ant-form-item-label > label {
+  block-size: auto;
+  min-block-size: var(
+    --intent-form-label-height,
+    var(--ant-control-height, 36px)
+  );
+}
+.ant-form-large {
+  --intent-form-label-height: var(--ant-control-height-lg, 45px);
+}
+.ant-form-small {
+  --intent-form-label-height: var(--ant-control-height-sm, 27px);
+}
+.ant-form-item-horizontal > .ant-form-item-row > .ant-form-item-control {
+  min-inline-size: 0;
+}
+
 /* Search, table, and editor spacing shared by administration modules. */
 .intent-search-card {
   margin-bottom: 20px;
@@ -718,9 +741,29 @@ body {
 .intent-search-card .ant-card-body {
   padding: 22px 24px 2px;
 }
+:is(.intent-search-form, .intent-table-search) {
+  --intent-filter-width: 16rem;
+  --intent-filter-compact-width: 12rem;
+  --intent-filter-wide-width: 24rem;
+}
+:is(.intent-search-form, .intent-table-search)
+  .ant-form-item-horizontal
+  > .ant-form-item-row:has(> .ant-form-item-label) {
+  grid-template-columns: max-content minmax(
+      0,
+      var(--intent-filter-control-width, 1fr)
+    );
+}
+:is(.intent-search-form, .intent-table-search)
+  .ant-form-item-horizontal
+  > .ant-form-item-row
+  > .ant-form-item-label
+  > label {
+  white-space: nowrap;
+}
 .intent-search-form {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 0 24px;
   align-items: start;
 }
@@ -728,27 +771,38 @@ body {
   min-width: 0;
   margin-bottom: 20px;
 }
-.intent-search-form .ant-form-item-label {
-  padding-bottom: 7px;
+.intent-search-form .intent-field {
+  flex: 0 1 min(100%, var(--intent-filter-width));
+  max-inline-size: 100%;
+}
+.intent-search-form
+  :is(.intent-field-select, .intent-field-number, .intent-field-switch) {
+  flex-basis: min(100%, var(--intent-filter-compact-width));
+}
+.intent-search-form
+  :is(.intent-field-dateRange, .intent-field-multi, .intent-field-tree) {
+  flex-basis: min(100%, var(--intent-filter-wide-width));
 }
 .intent-search-form .ant-form-item-label label {
   font-size: 13px;
   color: #56657b;
 }
-.intent-search-form .ant-select,
-.intent-search-form .ant-input-number {
-  width: 100%;
-  min-width: 0;
+.intent-table-search
+  .ant-pro-query-filter-row
+  > .ant-pro-query-filter-row-split {
+  --intent-filter-control-width: var(--intent-filter-width);
+  flex: 0 1 auto;
+  max-inline-size: 100%;
 }
-/* Pin the actions to the last column instead of letting them auto-place.
- * Auto-placement puts them at the start of a new row whenever the field count
- * is a multiple of the column count — three fields in three columns, four in
- * four — which left a wide empty gap beside them. */
-.intent-search-form .intent-search-buttons {
-  grid-column: -2 / -1;
-  justify-self: end;
-  padding-top: 28px;
-  align-self: start;
+.intent-table-search .ant-pro-query-filter-row-split:has(.ant-select-single) {
+  --intent-filter-control-width: 8rem;
+}
+.intent-table-search
+  .ant-pro-query-filter-row
+  > :has(> .ant-pro-query-filter-actions) {
+  flex: 0 1 auto;
+  max-inline-size: 100%;
+  margin-inline-start: 0;
 }
 .intent-table-card > .ant-btn {
   margin: 16px 24px 0;
@@ -785,15 +839,32 @@ body {
 }
 .intent-form-grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
   column-gap: 24px;
+  min-inline-size: 0;
 }
-.intent-form-grid .intent-field-textarea,
-.intent-form-grid .intent-field-json,
-.intent-form-grid .intent-field-cron,
-.intent-form-grid .intent-field-tree,
-.intent-form-grid .intent-field-multi {
+.intent-form-grid
+  :is(
+    .intent-field-textarea,
+    .intent-field-json,
+    .intent-field-cron,
+    .intent-field-tree,
+    .intent-field-multi,
+    .intent-field-dateRange,
+    .intent-field-file,
+    .intent-field-image,
+    .intent-field-items
+  ) {
   grid-column: 1 / -1;
+}
+.intent-line-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 8px;
+}
+.intent-field-number .ant-input-number {
+  max-inline-size: 12rem;
 }
 .intent-field .ant-input-textarea textarea {
   resize: vertical;
@@ -1173,9 +1244,6 @@ body {
 }
 
 @media (width < 1200px) {
-  .intent-search-form {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
   .intent-operational-stat {
     padding-inline: 14px;
   }
@@ -1247,7 +1315,6 @@ body {
     padding-inline: 4px;
   }
   .intent-search-form {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 16px;
   }
   .intent-search-card .ant-card-body {
@@ -1267,9 +1334,6 @@ body {
   .intent-table-actions {
     gap: 8px;
   }
-  .intent-form-grid {
-    grid-template-columns: 1fr;
-  }
   .intent-operational-card .ant-col:nth-child(2n) .intent-operational-stat {
     border-inline-end: 0;
   }
@@ -1284,12 +1348,6 @@ body {
   }
 }
 @media (width < 480px) {
-  .intent-search-form {
-    grid-template-columns: 1fr;
-  }
-  .intent-search-form .intent-search-buttons {
-    padding-top: 0;
-  }
   .intent-login-panel {
     padding: 28px 24px 24px;
   }

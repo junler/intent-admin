@@ -96,7 +96,7 @@ export function CronInput({
             formId: `ui.cron.${aiFormId}`,
           }}
         >
-          <Form form={form} layout="vertical">
+          <Form form={form} layout="horizontal" labelWrap>
             <AiFormMarker />
             {names.map((name, index) => (
               <Form.Item key={name} label={titles[index]} name={name}>

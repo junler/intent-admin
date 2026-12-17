@@ -196,7 +196,7 @@ export default function CapabilitiesPage() {
   ];
   return (
     <PageContainer
-      title={t('能力浏览器')}
+      title={t('能力目录')}
       content={t(
         '注册表是接口、AI 工具和 MCP 工具的共同来源。这里仅展示当前账号有权限了解的能力。',
       )}
@@ -216,7 +216,14 @@ export default function CapabilitiesPage() {
         params={{ keyword }}
         columns={columns}
         scroll={{ x: 1450 }}
-        search={{ labelWidth: 'auto' }}
+        search={{
+          className: 'intent-table-search',
+          collapsed: false,
+          collapseRender: false,
+          labelWidth: 'auto',
+          span: { xs: 24, sm: 12, md: 12, lg: 8, xl: 8, xxl: 6 },
+        }}
+        form={{ layout: 'horizontal', labelWrap: true }}
         pagination={{
           pageSize: 20,
           showSizeChanger: true,

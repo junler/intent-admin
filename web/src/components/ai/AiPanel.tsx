@@ -69,23 +69,6 @@ interface ActiveRun {
   controller: AbortController;
   sessionId?: string;
 }
-// The data-sharing notice is a disclosure, not a warning: it earns the space
-// once per browser, then collapses out of the way.
-const NOTICE_KEY = 'intent-admin:ai-notice-read';
-function noticeRead(): boolean {
-  try {
-    return globalThis.localStorage?.getItem(NOTICE_KEY) === '1';
-  } catch {
-    return false;
-  }
-}
-function markNoticeRead() {
-  try {
-    globalThis.localStorage?.setItem(NOTICE_KEY, '1');
-  } catch {
-    /* Private browsing just shows the notice again next time. */
-  }
-}
 
 function evidence(value: unknown): Evidence[] {
   return Array.isArray(value)
@@ -119,7 +102,6 @@ export function AiPanel() {
   const followOutput = useRef(true);
   const composer = useRef<React.ComponentRef<typeof Input.TextArea>>(null);
   const allowed = usePerm('ai:agent:use');
-  const [notice, setNotice] = useState(() => !noticeRead());
   const [composerFocus, setComposerFocus] = useState(false);
   const sessionFieldId = useId();
   const modelFieldId = useId();
@@ -623,22 +605,6 @@ export function AiPanel() {
         </div>
       }
     >
-      {notice && (
-        <Alert
-          type="info"
-          showIcon
-          closable
-          onClose={() => {
-            markNoticeRead();
-            setNotice(false);
-          }}
-          title={t('数据发送提示')}
-          description={t(
-            '会话内容和查询到的业务数据会发送给你配置的模型服务商。写操作会先展示计划与差异，确认后执行。',
-          )}
-          className="mb-4"
-        />
-      )}
       {!allowed ? (
         <Empty description={t('当前账号没有使用 AI 的权限')} />
       ) : (

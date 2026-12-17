@@ -1,5 +1,5 @@
 import { MinusCircleOutlined, PlusOutlined } from '@ant-design/icons';
-import { Button, Form, Space } from 'antd';
+import { Button, Form } from 'antd';
 import { t } from '@/i18n';
 import { Fields } from './Fields';
 import type { Field } from './types';
@@ -19,15 +19,16 @@ export function LineItems({
       {(rows, { add, remove }) => (
         <>
           {rows.map((row) => (
-            <Space key={row.key} align="start" className="flex flex-wrap">
-              <LineItemFields prefix={[row.name]} fields={fields} />
-
+            <div key={row.key} className="intent-line-item">
+              <div className="intent-form-grid">
+                <LineItemFields prefix={[row.name]} fields={fields} />
+              </div>
               <Button
                 aria-label={t('删除明细')}
                 icon={<MinusCircleOutlined />}
                 onClick={() => remove(row.name)}
               />
-            </Space>
+            </div>
           ))}
           <Button
             icon={<PlusOutlined />}

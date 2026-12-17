@@ -1,5 +1,5 @@
 # Repository guidance
-
+- 这是管理后台，不用考虑不手机端的兼容
 - Product name: Intent; repository, Go module, binary and image identifier: intent-admin.
 - Backend: Go 1.26, Gin, GORM/PostgreSQL, Redis, Goose and Asynq. Frontend: official Ant Design Pro v6 scaffold with Umi Max, React, Ant Design and Pro Components. Use npm and web/package-lock.json.
 - Preserve the single capability execution path for HTTP, AI and MCP. Permissions, risk, previews, audit and changesets belong there.
@@ -8,5 +8,6 @@
 - Keep model/storage configuration writes, personal password changes and token creation closed to AI/MCP.
 - Use reviewable incremental SQL migrations. Keep old migration versions stable and make seed reruns preserve operator changes.
 - Follow current UI patterns, dynamic authorized menus and shared permission controls. Product/error text is Chinese; source comments and contributor documentation are English.
+- Place form labels and controls side by side in search, edit, login, and dialog forms. Use `layout="horizontal"` and `labelWrap` on `Form` or `ProForm` and rely on the shared rules in `web/src/styles/global.css`. In search bars keep labels on one line and use the shared widths for compact selects, ordinary text inputs, and wider controls such as date ranges. Keep search actions next to the filters and wrap whole field pairs when space is limited. In editors allow long labels to wrap and give multiline and compound controls wider rows. For ProTable search use `labelWidth: 'auto'`, responsive horizontal spans, and the `intent-table-search` class.
 - Read CONTRIBUTING.md for the complete Capability example and test commands. Run focused checks while implementing, then go test ./..., go vet ./..., frontend tests/type checking and the production build when relevant.
 - Integration suites require disposable databases and opt-in flags; see .github/workflows/ci.yml. Keep secrets, local config and generated artifacts out of commits.

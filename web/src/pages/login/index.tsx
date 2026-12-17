@@ -216,7 +216,8 @@ export default function LoginPage() {
           <Form
             form={form}
             name="login"
-            layout="vertical"
+            layout="horizontal"
+            labelWrap
             onFinish={(values) => void submit(values)}
             size="large"
           >
@@ -280,7 +281,7 @@ export default function LoginPage() {
               </Form.Item>
             )}
             {challenge?.captchaEnabled && (
-              <Form.Item label={t('验证码')} required>
+              <Form.Item label={t('验证码')} htmlFor="login_code" required>
                 <Space.Compact className="w-full">
                   <Form.Item
                     name="code"
@@ -294,7 +295,7 @@ export default function LoginPage() {
                     />
                   </Form.Item>
                   <Button
-                    className="h-10! px-1!"
+                    className="shrink-0 px-1!"
                     aria-label={t('更换验证码')}
                     loading={challengeLoading}
                     onClick={() => void refreshChallenge()}
@@ -307,7 +308,7 @@ export default function LoginPage() {
                             : `data:image/png;base64,${challenge.img}`
                         }
                         alt={t('登录验证码')}
-                        className="h-9 w-28"
+                        className="h-9 w-28 object-contain"
                       />
                     ) : (
                       <ReloadOutlined />

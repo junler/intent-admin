@@ -86,9 +86,9 @@ export interface CrudConfig {
   /**
    * Show the XLSX import action. The entity also needs a column specification
    * in internal/feature/importer. Defaults to the `{perm}:add` permission;
-   * pass an object to require a different one.
+   * pass an object to customize the permission or add template guidance.
    */
-  import?: boolean | { permission?: string };
+  import?: boolean | { permission?: string; templateHint?: string };
   actions?: RowAction[];
   extra?: ReactNode;
   params?: Row;

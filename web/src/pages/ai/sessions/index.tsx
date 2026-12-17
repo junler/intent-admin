@@ -6,8 +6,8 @@ import {
   ProTable,
 } from '@ant-design/pro-components';
 import { history, useLocation } from '@umijs/max';
-import { App, Button, Empty, Input, Modal, Space, Tabs } from 'antd';
-import { useEffect, useRef, useState } from 'react';
+import { App, Button, Empty, Form, Input, Modal, Space, Tabs } from 'antd';
+import { useEffect, useId, useRef, useState } from 'react';
 import { RiskColor, RiskLabel } from '@/api/types';
 import { AiFormHeading } from '@/components/ai/AiFormContext';
 import { useAiPanel } from '@/components/ai/AiPanel';
@@ -36,6 +36,7 @@ export default function SessionsPage() {
   const [renaming, setRenaming] = useState<Session>();
   const [title, setTitle] = useState('');
   const [saving, setSaving] = useState(false);
+  const renameTitleId = useId();
   useAiForm({
     id: `session.rename.${renaming?.id ?? ''}`,
     title: t('重命名会话'),
@@ -268,12 +269,15 @@ export default function SessionsPage() {
         }}
         okButtonProps={{ disabled: !title.trim() }}
       >
-        <Input
-          value={title}
-          onChange={(event) => setTitle(event.target.value)}
-          maxLength={60}
-          showCount
-        />
+        <Form.Item layout="horizontal" label={t('标题')} htmlFor={renameTitleId}>
+          <Input
+            id={renameTitleId}
+            value={title}
+            onChange={(event) => setTitle(event.target.value)}
+            maxLength={60}
+            showCount
+          />
+        </Form.Item>
       </Modal>
     </PageContainer>
   );

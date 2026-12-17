@@ -44,11 +44,10 @@ describe('selectionOf', () => {
       scope: '用户管理',
       count: 1,
       label: 'admin',
-      labels: ['admin'],
     });
   });
 
-  it('counts multiple rows and keeps their labels for the tooltip', () => {
+  it('counts multiple rows', () => {
     expect(
       selectionOf(
         {
@@ -62,7 +61,6 @@ describe('selectionOf', () => {
       scope: '用户管理',
       count: 2,
       label: undefined,
-      labels: ['admin', 'ops'],
     });
   });
 
@@ -73,6 +71,5 @@ describe('selectionOf', () => {
     );
     expect(selection?.scope).toBeUndefined();
     expect(selection?.count).toBe(3);
-    expect(selection?.labels).toEqual([]);
   });
 });

@@ -21,7 +21,7 @@ import {
 import { useRef, useState } from 'react';
 import { usePageActive } from '@/contexts/ActivePageContext';
 import { getLocale, t } from '@/i18n';
-import { api } from '@/utils/request';
+import { api, ApiError, Code } from '@/utils/request';
 
 interface Grant {
   grantId: number;
@@ -50,6 +50,9 @@ export default function OAuthGrantsPage() {
   const [detail, setDetail] = useState<Grant>();
   const [revoking, setRevoking] = useState<Grant>();
   const [busy, setBusy] = useState(false);
+  const [loadError, setLoadError] = useState<Error>();
+  const oauthUnavailable =
+    loadError instanceof ApiError && loadError.code === Code.NotFound;
   const pending = useRef(false);
   async function revoke() {
     if (!revoking || pending.current) return;
@@ -61,6 +64,8 @@ export default function OAuthGrantsPage() {
       setRevoking(undefined);
       setDetail(undefined);
       action.current?.reload();
+    } catch {
+      // The request layer reports the failure. Keep the confirmation open for a retry.
     } finally {
       pending.current = false;
       setBusy(false);
@@ -136,16 +141,30 @@ export default function OAuthGrantsPage() {
   ];
   return (
     <PageContainer title={t('MCP 客户端授权')}>
-      <Alert
-        type="info"
-        showIcon
-        icon={<SafetyCertificateOutlined />}
-        message={t('你可以随时撤销已授权的客户端')}
-        description={t(
-          '撤销后，该客户端的访问令牌和刷新令牌立即失效。所有调用仍受你当前的账号权限及风险上限约束。',
-        )}
-        style={{ marginBottom: 20 }}
-      />
+      {loadError ? (
+        <Alert
+          type={oauthUnavailable ? 'warning' : 'error'}
+          showIcon
+          title={
+            oauthUnavailable
+              ? t('当前部署未启用 MCP OAuth')
+              : t('加载客户端授权失败')
+          }
+          description={oauthUnavailable ? undefined : loadError.message}
+          style={{ marginBottom: 20 }}
+        />
+      ) : (
+        <Alert
+          type="info"
+          showIcon
+          icon={<SafetyCertificateOutlined />}
+          title={t('你可以随时撤销已授权的客户端')}
+          description={t(
+            '撤销后，该客户端的访问令牌和刷新令牌立即失效。所有调用仍受你当前的账号权限及风险上限约束。',
+          )}
+          style={{ marginBottom: 20 }}
+        />
+      )}
       <ProTable<Grant>
         rowKey="grantId"
         style={{ minWidth: 0 }}
@@ -157,12 +176,17 @@ export default function OAuthGrantsPage() {
         request={async () => {
           const rows = await api.get<Grant[]>('/oauth/grants', undefined, {
             dedupe: false,
+            silent: true,
           });
           return { data: rows, success: true, total: rows.length };
         }}
+        onRequestError={setLoadError}
+        onLoad={() => setLoadError(undefined)}
         pagination={{ pageSize: 10, hideOnSinglePage: true }}
         locale={{
-          emptyText: <Empty description={t('尚未授权任何 MCP 客户端')} />,
+          emptyText: loadError ? null : (
+            <Empty description={t('尚未授权任何 MCP 客户端')} />
+          ),
         }}
       />
       <DetailDialog
